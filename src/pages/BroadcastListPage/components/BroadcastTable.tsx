@@ -30,6 +30,13 @@ export function BroadcastTable({ broadcasts }: BroadcastTableProps) {
         </tr>
       </thead>
       <tbody>
+        {broadcasts.length === 0 && (
+          <tr>
+            <td colSpan={8} className="broadcast-table__empty" data-testid="broadcast-empty">
+              조건에 맞는 방송이 없습니다
+            </td>
+          </tr>
+        )}
         {broadcasts.map((broadcast, index) => {
           const [datePart, timePart] = splitTime(broadcast.time);
           return (
