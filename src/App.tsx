@@ -1,5 +1,7 @@
+import { BroadcastListPage } from "./pages/BroadcastListPage/BroadcastListPage";
+
 function App() {
-  return <div>라방바 데이터랩 방송 리스트 (구현 예정)</div>;
+  return <BroadcastListPage />;
 }
 
 export default App;
