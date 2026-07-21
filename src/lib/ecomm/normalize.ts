@@ -1,6 +1,7 @@
 import type { HsItem, LbItem } from "./schema";
 import { formatBroadcastTime } from "./format";
 import { resolveTopCategoryName } from "./categories";
+import { LB_PLATFORM_NAMES } from "./platforms";
 
 const FALLBACK_CATEGORY = "기타";
 
@@ -14,6 +15,8 @@ export interface Broadcast {
   salesCount: number | null;
   salesAmount: number | null;
   productCount: number;
+  /** 제목 아래 표시되는 플랫폼 배지. 매핑에 없으면 null(미표시). */
+  platformName: string | null;
 }
 
 export function normalizeLiveBroadcast(raw: LbItem): Broadcast {
@@ -26,6 +29,7 @@ export function normalizeLiveBroadcast(raw: LbItem): Broadcast {
     salesCount: raw.sales_cnt,
     salesAmount: raw.sales_amt,
     productCount: raw.product_cnt,
+    platformName: LB_PLATFORM_NAMES[raw.platform_id] ?? null,
   };
 }
 
@@ -39,5 +43,6 @@ export function normalizeHomeShoppingBroadcast(raw: HsItem): Broadcast {
     salesCount: raw.sales_cnt,
     salesAmount: raw.sales_amt,
     productCount: raw.item_cnt,
+    platformName: raw.platform_name,
   };
 }

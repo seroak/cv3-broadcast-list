@@ -24,6 +24,7 @@ describe("normalizeLiveBroadcast", () => {
       salesCount: null,
       salesAmount: null,
       productCount: 14,
+      platformName: "네이버쇼핑LIVE",
     });
   });
 
@@ -41,6 +42,22 @@ describe("normalizeLiveBroadcast", () => {
     };
 
     expect(normalizeLiveBroadcast(raw).category).toBe("기타");
+  });
+
+  test("매핑에 없는 platform_id는 배지를 표시하지 않는다 (추측 금지)", () => {
+    const raw = {
+      objectID: "x",
+      platform_id: "unknown_platform",
+      datetime_start: "2607211758",
+      product_cnt: 1,
+      visit_cnt: null,
+      sales_cnt: null,
+      sales_amt: null,
+      title: "제목",
+      cid: 50000006,
+    };
+
+    expect(normalizeLiveBroadcast(raw).platformName).toBeNull();
   });
 });
 
@@ -71,6 +88,7 @@ describe("normalizeHomeShoppingBroadcast", () => {
       salesCount: null,
       salesAmount: null,
       productCount: 1,
+      platformName: "현대홈쇼핑",
     });
   });
 });
