@@ -20,8 +20,11 @@ pnpm dev
 ### 테스트
 ```bash
 pnpm test        # Vitest — 순수 변환 함수(정규화/날짜 포맷/분류 해석) 단위 테스트
-pnpm test:e2e    # Playwright — 토글 전환 E2E 테스트 (dev 서버 자동 기동)
 pnpm typecheck   # TypeScript 타입 검사
+
+# E2E는 최초 1회 브라우저 설치가 필요
+pnpm exec playwright install chromium
+pnpm test:e2e    # Playwright — 토글 전환 E2E 테스트 (dev 서버 자동 기동)
 ```
 
 ### 빌드
@@ -64,11 +67,12 @@ pnpm preview
 src/
   main.tsx, App.tsx
   pages/BroadcastListPage/
-    BroadcastListPage.tsx        # 토글 + 테이블 조립
+    BroadcastListPage.tsx        # 섹션 헤딩 + 필터 바 + 테이블 조립
     hooks/useBroadcastListQuery.ts  # TanStack Query 훅 (이 페이지 전용)
     components/
+      FilterBar.tsx    # 유형/카테고리/기간 필터 바 (유형만 동작)
+      TypeToggle.tsx   # 라방/홈쇼핑 pill 토글
       BroadcastTable.tsx
-      TypeToggle.tsx
   queries/queryKeys.ts           # 쿼리 키 중앙 관리
   lib/ecomm/
     schema.ts        # lb/hs 원본 응답 Zod 스키마
@@ -76,6 +80,7 @@ src/
     normalize.ts       # lb/hs → 공통 Broadcast 타입 변환
     format.ts          # 방송시간 포맷 ("26.07.21 (화) 17:58")
     categories.ts       # 분류(cid→이름) 트리 스냅샷 및 해석
+    platforms.ts        # lb platform_id → 배지명 매핑 (실측 17개)
 tests/           # Vitest 단위 테스트 (format/categories/normalize/client)
 e2e/             # Playwright E2E (토글 전환, 픽스처로 API 모킹)
 ```
