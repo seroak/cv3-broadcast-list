@@ -11,6 +11,7 @@ export function TypeToggle({ value, onChange }: TypeToggleProps) {
       <button
         type="button"
         role="tab"
+        data-testid="type-toggle-lb"
         aria-selected={value === "lb"}
         onClick={() => onChange("lb")}
       >
@@ -19,6 +20,7 @@ export function TypeToggle({ value, onChange }: TypeToggleProps) {
       <button
         type="button"
         role="tab"
+        data-testid="type-toggle-hs"
         aria-selected={value === "hs"}
         onClick={() => onChange("hs")}
       >

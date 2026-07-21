@@ -10,7 +10,7 @@ function renderMetric(value: number | null): string {
 
 export function BroadcastTable({ broadcasts }: BroadcastTableProps) {
   return (
-    <table>
+    <table data-testid="broadcast-table">
       <thead>
         <tr>
           <th>방송정보</th>

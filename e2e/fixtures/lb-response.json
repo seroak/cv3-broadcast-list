@@ -1,0 +1,17 @@
+{
+  "mask": true,
+  "list": [
+    { "objectID": "lb-1", "platform_id": "naver", "datetime_start": "2607211758", "product_cnt": 14, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "슈퍼적립 라이브 최대 34%", "cid": 50000178 },
+    { "objectID": "lb-2", "platform_id": "naver", "datetime_start": "2607211759", "product_cnt": 32, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "20% 할인에 미피컵까지 오늘의브랜드 LIVE", "cid": 50000061 },
+    { "objectID": "lb-3", "platform_id": "naver", "datetime_start": "2607211759", "product_cnt": 45, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "LG전자 에어컨 냉장고 AI 할인혜택 안내 라이브", "cid": 50000212 },
+    { "objectID": "lb-4", "platform_id": "olive", "datetime_start": "2607211800", "product_cnt": 3, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "7/21 바세린", "cid": 50000197 },
+    { "objectID": "lb-5", "platform_id": "naver", "datetime_start": "2607211659", "product_cnt": 21, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "갸스비 100%증정과 역대급 할인 총집합", "cid": 50000000 },
+    { "objectID": "lb-6", "platform_id": "naver", "datetime_start": "2607211800", "product_cnt": 53, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "삼성 TV 에어컨 삼성이 선물하는 스마트 라이프", "cid": 50000003 },
+    { "objectID": "lb-7", "platform_id": "kakao", "datetime_start": "2607211800", "product_cnt": 28, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "여름 온가족 신발 크록스", "cid": 50000001 },
+    { "objectID": "lb-8", "platform_id": "kakao", "datetime_start": "2607211900", "product_cnt": 2, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "중복준비 투뿔한우 등심모듬 구이세트로 몸보신", "cid": 50000006 },
+    { "objectID": "lb-9", "platform_id": "kakao", "datetime_start": "2607211900", "product_cnt": 2, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "엠버퓨어힐 호텔 리조트 제주", "cid": 50000009 },
+    { "objectID": "lb-10", "platform_id": "cjonstyle", "datetime_start": "2607211900", "product_cnt": 60, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "LG전자 메가페스타 스타일러 제습기 공청기", "cid": 50000003 },
+    { "objectID": "lb-11", "platform_id": "naver", "datetime_start": "2607211930", "product_cnt": 7, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "테스트용 열한번째 방송(10개 초과 검증)", "cid": 50000006 },
+    { "objectID": "lb-12", "platform_id": "naver", "datetime_start": "2607211935", "product_cnt": 9, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "테스트용 열두번째 방송(10개 초과 검증)", "cid": 50000007 }
+  ]
+}

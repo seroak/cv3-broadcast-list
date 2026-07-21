@@ -11,8 +11,8 @@ export function BroadcastListPage() {
   return (
     <div>
       <TypeToggle value={type} onChange={setType} />
-      {isLoading && <p>불러오는 중...</p>}
-      {error && <p>데이터를 불러오지 못했습니다.</p>}
+      {isLoading && <p data-testid="broadcast-loading">불러오는 중...</p>}
+      {error && <p data-testid="broadcast-error">데이터를 불러오지 못했습니다.</p>}
       {!isLoading && !error && <BroadcastTable broadcasts={broadcasts} />}
     </div>
   );
