@@ -21,6 +21,11 @@ test.describe("방송 리스트 토글", () => {
     await expect(rows.first()).toContainText("슈퍼적립 라이브 최대 34%");
     await expect(rows.first()).toContainText("패션잡화");
     await expect(rows.first()).toContainText("🔒 로그인");
+    // 순위 컬럼: 첫 행 1, 마지막 행 10
+    await expect(rows.first().locator("td").first()).toHaveText("1");
+    await expect(rows.last().locator("td").first()).toHaveText("10");
+    // 플랫폼 배지: lb는 platform_id 매핑으로 표시 (naver → 네이버쇼핑LIVE)
+    await expect(rows.first()).toContainText("네이버쇼핑LIVE");
   });
 
   test("홈쇼핑 탭을 누르면 hs 데이터로 전환되고 상위 10개만 보인다", async ({ page }) => {
@@ -32,6 +37,8 @@ test.describe("방송 리스트 토글", () => {
     await expect(rows).toHaveCount(10);
     await expect(rows.first()).toContainText("버팔로윙봉 시그니처 통날개구이 8팩");
     await expect(rows.first()).toContainText("식품");
+    // 플랫폼 배지: hs는 응답의 platform_name 그대로 표시
+    await expect(rows.first()).toContainText("현대홈쇼핑");
 
     // 11번째 항목(초과분)은 렌더되지 않아야 한다
     await expect(page.getByText("테스트용 열한번째 방송")).toHaveCount(0);
