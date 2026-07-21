@@ -7,15 +7,39 @@
 ## 1. 데이터 SSOT (면접 설명 대비 — 반드시 숙지)
 
 ### API 계약
-- 엔드포인트: `POST {VITE_ECOMM_BASE_URL}/api/assignment/list`
-- 요청 바디: `{"type":"lb"}` (라이브방송) | `{"type":"hs"}` (홈쇼핑)
-- 응답: `{ list: BroadcastItem[], mask: true }` — `list`는 약 15개, **화면엔 상위 10개만** 표시
+- lb: `POST {VITE_ECOMM_BASE_URL}/api/ranking/list`
+- hs: `POST {VITE_ECOMM_BASE_URL}/api/ranking/list_hs`
+- 요청 바디(공통): `{"period": number, "cid": number|null, "date": string|null}`
+  - `period`: `0`=실시간(기본) / `1`=24시간 / `2`=72시간 / `3`=1주일 / `4`=1개월 / `5`=특정일자
+    (`date` 지정 시 자동으로 5가 됨)
+  - `cid`: 카테고리 필터. `null`=전체. 최상위 cid 또는 리프 cid를 그대로 실어 보낸다
+    (아래 "카테고리 필터" 절 참고)
+  - `date`: `"YYMMDD"`(6자리, 예: `"260715"`). `<input type="date">` 값("YYYY-MM-DD")에서
+    `toApiDateParam`(`src/lib/ecomm/format.ts`)으로 변환.
+- 응답: `{ list: BroadcastItem[], mask: true, ...(labang_cnt|count 등 부가 필드) }` — `list`는
+  10개보다 많을 수 있음, **화면엔 상위 10개만** 표시. 부가 최상위 필드는 Zod가 non-strict라
+  자동 무시됨(스키마 변경 불필요).
+- 이전에는 과제 페이지가 쓰는 `POST /api/assignment/list`(`{"type":"lb"|"hs"}`)를 썼으나,
+  기간·카테고리 필터를 실제로 동작시키기 위해 실사이트 홈(`/`)이 필터 변경 시 호출하는
+  `ranking/list`(`_hs`)로 전면 전환했다. **동등성 실측**: `period=0, cid=null, date=null`
+  조합이 `assignment/list`(`type:"lb"`)와 상위 5개 제목까지 완전히 일치함을 확인했고,
+  항목(list 원소) 필드 구조도 동일해 기존 `schema.ts`/`normalize.ts`를 그대로 재사용한다.
+
+### 카테고리(cid) 필터 — 서버 알고리즘은 검증하지 않음
+실사이트 필터 UI는 2단 드롭다운(최상위 분류 → 그 아래 리프)이고, 최상위만 골라도 즉시 적용되며
+리프까지 고르면 `cid`가 리프 id로 덮어써진다. 우리는 **서버가 정확히 어떻게 매칭하는지
+재현하려 하지 않는다** — 실시간으로 계속 바뀌는 데이터셋 위에서 순차 curl 테스트를 해봤더니
+결과가 요청마다 달라져(데이터 자체 변동 때문인지 필터 로직 때문인지) 신뢰성 있게 재현할 수
+없었다. **실사이트 프론트가 보내는 것과 동일한 파라미터를 그대로 전달하는 것으로 충분**하다고
+판단했다 — 서버가 뭘 하든 같은 요청 = 같은 동작. 카테고리 트리는 `CATEGORY_TREE`
+(`categories.ts`)를 그대로 재사용(`getTopCategories`/`getLeafCategories`).
 
 ### CORS (실험으로 검증됨)
-서버는 요청 `Origin`을 그대로 반사(reflect)해서 허용하는 개방형 정책이다.
+서버는 요청 `Origin`을 그대로 반사(reflect)해서 허용하는 개방형 정책이다(`ranking/list`,
+`ranking/list_hs` 둘 다 확인).
 
 ```
-curl -i -X OPTIONS https://live.ecomm-data.com/api/assignment/list \
+curl -i -X OPTIONS https://live.ecomm-data.com/api/ranking/list \
   -H 'Origin: https://example.com' \
   -H 'Access-Control-Request-Method: POST' \
   -H 'Access-Control-Request-Headers: content-type'
@@ -61,8 +85,8 @@ lb 응답은 분류명 없이 리프 `cid`만 준다. `/api/home/gnb` 응답의 
 최상위까지 올라간 `name`이 화면에 표시되는 분류다(hs의 `cat`도 항상 최상위 분류를 담아준다).
 
 이 `cats` 트리는 **개발 중 curl로 한 번 추출해 `src/lib/ecomm/categories.ts`에 정적 상수로
-구워넣는다.** 런타임에 `gnb`를 다시 호출하지 않는다 — 화면 렌더에 필요한 런타임 API는
-`assignment/list` 단 하나뿐이어야 한다.
+구워넣는다.** 런타임에 `gnb`를 다시 호출하지 않는다 — 이 트리는 분류명 표시(`resolveTopCategoryName`)
+뿐 아니라 필터 바의 카테고리 드롭다운 옵션(`getTopCategories`/`getLeafCategories`)에도 재사용된다.
 
 ### lb 플랫폼 배지 해석
 실사이트는 제목 아래 플랫폼 배지(네이버쇼핑LIVE 등)를 표시한다. hs 응답은 `platform_name`을
@@ -73,13 +97,16 @@ lb 응답은 분류명 없이 리프 `cid`만 준다. `/api/home/gnb` 응답의 
 
 ## 3. 아키텍처 규칙
 
-- `assignment/list`는 클라이언트(브라우저)에서 직접 호출한다. 서버 프록시를 두지 않는다.
+- `ranking/list`(`_hs`)는 클라이언트(브라우저)에서 직접 호출한다. 서버 프록시를 두지 않는다.
 - API base URL은 하드코딩하지 않고 `.env`의 `VITE_ECOMM_BASE_URL`로 분리한다.
 - 원본 API 응답은 Zod 스키마로 검증한 뒤에만 사용한다 (`src/lib/ecomm/schema.ts`).
 - lb/hs는 각각 원본 스키마를 갖되, 화면에는 정규화 함수(`normalize.ts`)를 거친 단일
   `Broadcast` 타입만 전달한다. 컴포넌트가 lb/hs 필드명 차이를 알아선 안 된다.
 - 순수 변환 로직(정규화, 날짜 포맷, 분류 트리 해석)은 React 컴포넌트와 분리된 함수로 작성해
   Vitest로 테스트 가능하게 한다.
+- 필터 상태(기간/날짜/카테고리)는 상호 배타 규칙을 지킨다: 기간 라디오를 고르면 날짜를 초기화,
+  날짜를 고르면 기간 라디오 선택을 해제하고 API 호출 시 `period=5`로 계산한다. 최상위 카테고리를
+  바꾸면 리프 선택을 초기화한다.
 
 ## 4. 불변식 (구현 시 항상 지킬 것)
 
@@ -90,9 +117,9 @@ lb 응답은 분류명 없이 리프 `cid`만 준다. `/api/home/gnb` 응답의 
 - 스타일은 실사이트 랭킹 섹션에서 실측한 디자인 토큰(Noto Sans KR, 브랜드 옐로 #F5BD20,
   순위 #FCA600 등 — `src/index.css` 상단 변수 참고)을 따른다. 디자인은 평가 대상이 아니므로
   픽셀 퍼펙트에 과투자하지 않는다.
-- 필터 중 실제 동작하는 것은 유형(라방/홈쇼핑)뿐이다. 카테고리·기간 필터는
-  과제 API(`assignment/list`)가 파라미터를 지원하지 않아 **시각 재현만 하고 비활성**으로 둔다
-  — 면접에서 "왜 비활성이냐" 질문 시 이 근거로 설명.
+- 유형(라방/홈쇼핑)·기간·특정일자·카테고리 필터는 모두 실제로 동작한다(`ranking/list`(`_hs`)의
+  `period`/`cid`/`date` 파라미터를 그대로 전달). 결과가 0건이면 "조건에 맞는 방송이 없습니다"를
+  표시한다(실사이트 문구 재현).
 
 ## 5. 커밋 규칙
 
