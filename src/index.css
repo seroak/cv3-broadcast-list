@@ -1,8 +1,223 @@
+/* 실사이트(live.ecomm-data.com) 랭킹 섹션에서 실측한 디자인 토큰 기반 스타일 */
+
 :root {
-  color-scheme: light dark;
-  font-family: system-ui, -apple-system, sans-serif;
+  --brand-yellow: #f5bd20;
+  --rank-orange: #fca600;
+  --pill-border: #ffcd3e;
+  --pill-active-bg: rgba(255, 205, 62, 0.1);
+  --panel-bg: #f8f8f8;
+  --text-primary: #212121;
+  --text-muted: #7e7d77;
+  --header-border: #8f8f8f;
+  --row-border: #ececec;
+
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  color: var(--text-primary);
 }
 
 body {
   margin: 0;
+  background: #fff;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 섹션 컨테이너 */
+.ranking-section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.ranking-section__heading {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #111;
+}
+
+/* 필터 바 */
+.filter-bar {
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.filter-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-bar__group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.filter-bar__divider {
+  width: 1px;
+  height: 24px;
+  background: #ddd;
+}
+
+.filter-bar__label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.filter-bar__select {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text-primary);
+  min-width: 120px;
+}
+
+.filter-bar__periods {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.filter-bar__radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: default;
+}
+
+.filter-bar__radio input {
+  accent-color: var(--brand-yellow);
+  margin: 0;
+}
+
+.filter-bar__date-button {
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text-muted);
+}
+
+/* 유형 pill 토글 */
+.type-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.type-toggle__tab {
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.type-toggle__tab[aria-selected="true"] {
+  border-color: var(--pill-border);
+  background: var(--pill-active-bg);
+}
+
+.type-toggle__tab:disabled {
+  cursor: default;
+  color: var(--text-muted);
+}
+
+.type-toggle__beta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--brand-yellow);
+  color: #fff;
+}
+
+/* 테이블 (실사이트 실측: 행 높이 55px, 헤더 13px #7E7D77, 순위 #FCA600 700) */
+.broadcast-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.broadcast-table th {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--header-border);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.broadcast-table td {
+  padding: 8px;
+  height: 55px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--row-border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.broadcast-table td.broadcast-table__rank {
+  width: 40px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rank-orange);
+}
+
+.broadcast-table td.broadcast-table__title-cell {
+  text-align: left;
+}
+
+.broadcast-table__title,
+.broadcast-table__platform {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 360px;
+}
+
+.broadcast-table__title {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.broadcast-table__platform {
+  color: var(--text-muted);
+}
+
+.broadcast-table__time {
+  white-space: nowrap;
+}
+
+.broadcast-table__time span {
+  display: block;
+  line-height: 1.4;
+}
+
+.broadcast-table__metric {
+  font-size: 15px;
+  white-space: nowrap;
 }
