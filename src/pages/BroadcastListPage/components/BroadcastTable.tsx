@@ -8,12 +8,19 @@ function renderMetric(value: number | null): string {
   return value === null ? "🔒 로그인" : value.toLocaleString("ko-KR");
 }
 
+/** "26.07.21 (화) 17:58" → ["26.07.21 (화)", "17:58"] (마지막 공백 기준 분리) */
+function splitTime(time: string): [string, string] {
+  const idx = time.lastIndexOf(" ");
+  return [time.slice(0, idx), time.slice(idx + 1)];
+}
+
 export function BroadcastTable({ broadcasts }: BroadcastTableProps) {
   return (
-    <table data-testid="broadcast-table">
+    <table className="broadcast-table" data-testid="broadcast-table">
       <thead>
         <tr>
-          <th>방송정보</th>
+          <th className="broadcast-table__rank-col" aria-label="순위" />
+          <th className="broadcast-table__title-col">방송정보</th>
           <th>분류</th>
           <th>방송시간</th>
           <th>조회수/시청률</th>
@@ -23,17 +30,31 @@ export function BroadcastTable({ broadcasts }: BroadcastTableProps) {
         </tr>
       </thead>
       <tbody>
-        {broadcasts.map((broadcast) => (
-          <tr key={broadcast.id}>
-            <td>{broadcast.title}</td>
-            <td>{broadcast.category}</td>
-            <td>{broadcast.time}</td>
-            <td>{renderMetric(broadcast.viewCount)}</td>
-            <td>{renderMetric(broadcast.salesCount)}</td>
-            <td>{renderMetric(broadcast.salesAmount)}</td>
-            <td>{broadcast.productCount.toLocaleString("ko-KR")}</td>
-          </tr>
-        ))}
+        {broadcasts.map((broadcast, index) => {
+          const [datePart, timePart] = splitTime(broadcast.time);
+          return (
+            <tr key={broadcast.id}>
+              <td className="broadcast-table__rank">{index + 1}</td>
+              <td className="broadcast-table__title-cell">
+                <span className="broadcast-table__title">{broadcast.title}</span>
+                {broadcast.platformName && (
+                  <span className="broadcast-table__platform">{broadcast.platformName}</span>
+                )}
+              </td>
+              <td className="broadcast-table__category">{broadcast.category}</td>
+              <td className="broadcast-table__time">
+                <span>{datePart}</span>
+                <span>{timePart}</span>
+              </td>
+              <td className="broadcast-table__metric">{renderMetric(broadcast.viewCount)}</td>
+              <td className="broadcast-table__metric">{renderMetric(broadcast.salesCount)}</td>
+              <td className="broadcast-table__metric">{renderMetric(broadcast.salesAmount)}</td>
+              <td className="broadcast-table__count">
+                {broadcast.productCount.toLocaleString("ko-KR")}
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
