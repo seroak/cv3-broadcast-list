@@ -34,3 +34,9 @@ export function formatBroadcastTime(raw: string): string {
 
   return `${yy}.${mm}.${dd} (${weekday}) ${hh}:${min}`;
 }
+
+/** <input type="date"> 값("YYYY-MM-DD")을 ranking API의 date 파라미터("YYMMDD")로 변환한다. */
+export function toApiDateParam(inputValue: string): string {
+  const [year, month, day] = inputValue.split("-");
+  return `${year.slice(2)}${month}${day}`;
+}

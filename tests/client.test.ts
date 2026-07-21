@@ -36,7 +36,7 @@ describe("fetchBroadcastList", () => {
     expect(result[0].id).toBe("id-0");
   });
 
-  test("올바른 type을 요청 바디에 실어 보낸다", async () => {
+  test("lb는 /api/ranking/list를, hs는 /api/ranking/list_hs를 호출한다", async () => {
     const fetchMock = vi.fn(async () => ({
       ok: true,
       json: async () => ({ list: [], mask: true }),
@@ -46,10 +46,46 @@ describe("fetchBroadcastList", () => {
     await fetchBroadcastList("https://example.com", "hs");
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://example.com/api/assignment/list",
+      "https://example.com/api/ranking/list_hs",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
+
+  test("필터 기본값(period=0, cid=null, date=null)을 요청 바디에 실어 보낸다", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ list: [], mask: true }),
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await fetchBroadcastList("https://example.com", "lb");
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://example.com/api/ranking/list",
       expect.objectContaining({
         method: "POST",
-        body: JSON.stringify({ type: "hs" }),
+        body: JSON.stringify({ period: 0, cid: null, date: null }),
+      }),
+    );
+  });
+
+  test("전달한 필터(period/cid/date)를 그대로 요청 바디에 실어 보낸다", async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ list: [], mask: true }),
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await fetchBroadcastList("https://example.com", "lb", {
+      period: 5,
+      cid: 50000006,
+      date: "260715",
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://example.com/api/ranking/list",
+      expect.objectContaining({
+        body: JSON.stringify({ period: 5, cid: 50000006, date: "260715" }),
       }),
     );
   });

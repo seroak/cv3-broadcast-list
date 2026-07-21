@@ -277,3 +277,22 @@ export function resolveTopCategoryName(cid: number): string | undefined {
   }
   return current.name;
 }
+
+export interface CategoryOption {
+  cid: number;
+  name: string;
+}
+
+/** 필터 바 첫 번째 드롭다운(분류)에 쓰이는 최상위 카테고리 목록. */
+export function getTopCategories(): CategoryOption[] {
+  return Object.entries(CATEGORY_TREE)
+    .filter(([, node]) => node.pid === null)
+    .map(([cid, node]) => ({ cid: Number(cid), name: node.name }));
+}
+
+/** 필터 바 두 번째 드롭다운(카테고리)에 쓰이는, 주어진 최상위 cid의 리프 목록. */
+export function getLeafCategories(topCid: number): CategoryOption[] {
+  return Object.entries(CATEGORY_TREE)
+    .filter(([, node]) => node.pid === topCid)
+    .map(([cid, node]) => ({ cid: Number(cid), name: node.name }));
+}
