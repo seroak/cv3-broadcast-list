@@ -195,6 +195,18 @@ button {
   color: var(--text-muted);
 }
 
+.broadcast-table__ad-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.broadcast-table__ad-icons img {
+  width: 20px;
+  height: 20px;
+}
+
 .broadcast-table__time {
   white-space: nowrap;
 }

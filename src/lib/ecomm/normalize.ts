@@ -17,6 +17,8 @@ export interface Broadcast {
   productCount: number;
   /** 제목 아래 표시되는 플랫폼 배지. 매핑에 없으면 null(미표시). */
   platformName: string | null;
+  /** 광고 제휴 채널 코드 목록(토스·캐시워크 등). 아이콘 파일명이 이 값과 정확히 일치한다. */
+  adChannels: string[];
 }
 
 export function normalizeLiveBroadcast(raw: LbItem): Broadcast {
@@ -30,6 +32,7 @@ export function normalizeLiveBroadcast(raw: LbItem): Broadcast {
     salesAmount: raw.sales_amt,
     productCount: raw.product_cnt,
     platformName: LB_PLATFORM_NAMES[raw.platform_id] ?? null,
+    adChannels: raw.ad_channel ?? [],
   };
 }
 
@@ -44,5 +47,6 @@ export function normalizeHomeShoppingBroadcast(raw: HsItem): Broadcast {
     salesAmount: raw.sales_amt,
     productCount: raw.item_cnt,
     platformName: raw.platform_name,
+    adChannels: raw.ad_channel ?? [],
   };
 }

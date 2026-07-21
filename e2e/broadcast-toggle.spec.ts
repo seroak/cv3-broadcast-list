@@ -35,6 +35,11 @@ test.describe("방송 리스트 토글·필터", () => {
     await expect(rows.last().locator("td").first()).toHaveText("10");
     // 플랫폼 배지: lb는 platform_id 매핑으로 표시 (naver → 네이버쇼핑LIVE)
     await expect(rows.first()).toContainText("네이버쇼핑LIVE");
+    // ad_channel 아이콘: 값 그대로 아이콘 파일명(실사이트 정적 자산 핫링크)
+    const icons = rows.first().getByTestId("ad-channel-icon");
+    await expect(icons).toHaveCount(2);
+    await expect(icons.nth(0)).toHaveAttribute("src", /\/icons\/toss\.png$/);
+    await expect(icons.nth(1)).toHaveAttribute("src", /\/icons\/cshwk_money\.png$/);
   });
 
   test("홈쇼핑 탭을 누르면 hs 데이터로 전환되고 상위 10개만 보인다", async ({ page }) => {

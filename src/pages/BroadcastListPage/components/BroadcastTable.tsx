@@ -4,6 +4,13 @@ interface BroadcastTableProps {
   broadcasts: Broadcast[];
 }
 
+const BASE_URL = import.meta.env.VITE_ECOMM_BASE_URL;
+
+/** ad_channel 값이 그대로 아이콘 파일명이다(실사이트와 동일한 정적 자산을 핫링크). */
+function adChannelIconUrl(channel: string): string {
+  return `${BASE_URL}/__modules/Table/icons/${channel}.png`;
+}
+
 function renderMetric(value: number | null): string {
   return value === null ? "🔒 로그인" : value.toLocaleString("ko-KR");
 }
@@ -45,7 +52,21 @@ export function BroadcastTable({ broadcasts }: BroadcastTableProps) {
               <td className="broadcast-table__title-cell">
                 <span className="broadcast-table__title">{broadcast.title}</span>
                 {broadcast.platformName && (
-                  <span className="broadcast-table__platform">{broadcast.platformName}</span>
+                  <span className="broadcast-table__platform">
+                    {broadcast.platformName}
+                    {broadcast.adChannels.length > 0 && (
+                      <span className="broadcast-table__ad-icons">
+                        {broadcast.adChannels.map((channel) => (
+                          <img
+                            key={channel}
+                            src={adChannelIconUrl(channel)}
+                            alt="brand_logo"
+                            data-testid="ad-channel-icon"
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </span>
                 )}
               </td>
               <td className="broadcast-table__category">{broadcast.category}</td>

@@ -25,7 +25,25 @@ describe("normalizeLiveBroadcast", () => {
       salesAmount: null,
       productCount: 14,
       platformName: "네이버쇼핑LIVE",
+      adChannels: [],
     });
+  });
+
+  test("ad_channel이 있으면 그대로 adChannels에 담는다", () => {
+    const raw = {
+      objectID: "x",
+      platform_id: "naver",
+      datetime_start: "2607211758",
+      product_cnt: 1,
+      visit_cnt: null,
+      sales_cnt: null,
+      sales_amt: null,
+      title: "제목",
+      cid: 50000006,
+      ad_channel: ["toss", "cshwk_money"],
+    };
+
+    expect(normalizeLiveBroadcast(raw).adChannels).toEqual(["toss", "cshwk_money"]);
   });
 
   test("트리에 없는 cid는 분류명을 '기타'로 대체한다", () => {
@@ -89,6 +107,28 @@ describe("normalizeHomeShoppingBroadcast", () => {
       salesAmount: null,
       productCount: 1,
       platformName: "현대홈쇼핑",
+      adChannels: [],
     });
+  });
+
+  test("ad_channel이 있으면 그대로 adChannels에 담는다 (hs도 드물게 가짐)", () => {
+    const raw = {
+      hsshow_id: "x",
+      platform_id: "hs_hmall",
+      platform_name: "현대홈쇼핑",
+      hsshow_title: "제목",
+      hsshow_datetime_start: "202607211830",
+      hsshow_datetime_end: "202607211930",
+      hsshow_url_live: null,
+      item_cnt: 1,
+      cid: 50000145,
+      sales_cnt: null,
+      sales_amt: null,
+      cat: { cid: 50000006, cat_name: "식품" },
+      visit_cnt: null,
+      ad_channel: ["laplus"],
+    };
+
+    expect(normalizeHomeShoppingBroadcast(raw).adChannels).toEqual(["laplus"]);
   });
 });

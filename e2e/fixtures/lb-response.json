@@ -1,7 +1,7 @@
 {
   "mask": true,
   "list": [
-    { "objectID": "lb-1", "platform_id": "naver", "datetime_start": "2607211758", "product_cnt": 14, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "슈퍼적립 라이브 최대 34%", "cid": 50000178 },
+    { "objectID": "lb-1", "platform_id": "naver", "datetime_start": "2607211758", "product_cnt": 14, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "슈퍼적립 라이브 최대 34%", "cid": 50000178, "ad_channel": ["toss", "cshwk_money"] },
     { "objectID": "lb-2", "platform_id": "naver", "datetime_start": "2607211759", "product_cnt": 32, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "20% 할인에 미피컵까지 오늘의브랜드 LIVE", "cid": 50000061 },
     { "objectID": "lb-3", "platform_id": "naver", "datetime_start": "2607211759", "product_cnt": 45, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "LG전자 에어컨 냉장고 AI 할인혜택 안내 라이브", "cid": 50000212 },
     { "objectID": "lb-4", "platform_id": "olive", "datetime_start": "2607211800", "product_cnt": 3, "visit_cnt": null, "sales_cnt": null, "sales_amt": null, "title": "7/21 바세린", "cid": 50000197 },

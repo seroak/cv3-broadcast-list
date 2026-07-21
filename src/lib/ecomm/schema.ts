@@ -11,6 +11,8 @@ export const lbItemSchema = z.object({
   sales_amt: z.number().nullable(),
   title: z.string(),
   cid: z.number(),
+  /** 광고 제휴 채널(토스·캐시워크·OK캐쉬백 등). 없는 항목이 대부분이라 optional. */
+  ad_channel: z.array(z.string()).optional(),
 });
 export type LbItem = z.infer<typeof lbItemSchema>;
 
@@ -29,6 +31,8 @@ export const hsItemSchema = z.object({
   sales_amt: z.number().nullable(),
   cat: z.object({ cid: z.number(), cat_name: z.string() }),
   visit_cnt: z.number().nullable(),
+  /** 광고 제휴 채널. hs는 드물게만 가짐. */
+  ad_channel: z.array(z.string()).optional(),
 });
 export type HsItem = z.infer<typeof hsItemSchema>;
 
