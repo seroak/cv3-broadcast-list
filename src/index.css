@@ -137,21 +137,6 @@ button {
   background: var(--pill-active-bg);
 }
 
-.type-toggle__tab:disabled {
-  cursor: default;
-  color: var(--text-muted);
-}
-
-.type-toggle__beta {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--brand-yellow);
-  color: #fff;
-}
-
 /* 테이블 (실사이트 실측: 행 높이 55px, 헤더 13px #7E7D77, 순위 #FCA600 700) */
 .broadcast-table {
   width: 100%;

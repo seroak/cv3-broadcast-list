@@ -28,9 +28,6 @@ export function TypeToggle({ value, onChange }: TypeToggleProps) {
       >
         홈쇼핑
       </button>
-      <button type="button" className="type-toggle__tab" disabled>
-        공구 <span className="type-toggle__beta">Beta</span>
-      </button>
     </div>
   );
 }

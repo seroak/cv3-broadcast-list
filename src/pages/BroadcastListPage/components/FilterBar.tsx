@@ -10,7 +10,7 @@ const PERIOD_OPTIONS = ["실시간", "24시간", "72시간", "1주일", "1개월
 
 /**
  * 실사이트 랭킹 섹션의 필터 바 재현.
- * 유형(라방/홈쇼핑)만 실제 동작하며, 공구·카테고리·기간 필터는
+ * 유형(라방/홈쇼핑)만 실제 동작하며, 카테고리·기간 필터는
  * 과제 API(assignment/list)가 파라미터를 지원하지 않아 시각적 재현만 한다(비활성).
  */
 export function FilterBar({ type, onTypeChange }: FilterBarProps) {
