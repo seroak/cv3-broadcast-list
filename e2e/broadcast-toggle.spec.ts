@@ -1,15 +1,24 @@
 import { test, expect } from "@playwright/test";
 import lbFixture from "./fixtures/lb-response.json" with { type: "json" };
 import hsFixture from "./fixtures/hs-response.json" with { type: "json" };
+import lbPeriod1Fixture from "./fixtures/lb-response-period1.json" with { type: "json" };
+import lbCategoryFixture from "./fixtures/lb-response-category.json" with { type: "json" };
+import emptyFixture from "./fixtures/empty-response.json" with { type: "json" };
 
-const API_PATH = "**/api/assignment/list";
+const LB_PATH = "**/api/ranking/list";
+const HS_PATH = "**/api/ranking/list_hs";
 
-test.describe("방송 리스트 토글", () => {
+test.describe("방송 리스트 토글·필터", () => {
   test.beforeEach(async ({ page }) => {
-    await page.route(API_PATH, async (route) => {
+    await page.route(LB_PATH, async (route) => {
       const body = JSON.parse(route.request().postData() ?? "{}");
-      const fixture = body.type === "hs" ? hsFixture : lbFixture;
-      await route.fulfill({ json: fixture });
+      if (body.date) return route.fulfill({ json: emptyFixture });
+      if (body.cid === 50000006) return route.fulfill({ json: lbCategoryFixture });
+      if (body.period === 1) return route.fulfill({ json: lbPeriod1Fixture });
+      return route.fulfill({ json: lbFixture });
+    });
+    await page.route(HS_PATH, async (route) => {
+      await route.fulfill({ json: hsFixture });
     });
   });
 
@@ -54,5 +63,51 @@ test.describe("방송 리스트 토글", () => {
     const rows = page.getByTestId("broadcast-table").locator("tbody tr");
     await expect(rows).toHaveCount(10);
     await expect(rows.first()).toContainText("슈퍼적립 라이브 최대 34%");
+  });
+
+  test("기간을 24시간으로 바꾸면 다른 데이터로 전환된다", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByTestId("period-1").check();
+
+    const rows = page.getByTestId("broadcast-table").locator("tbody tr");
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText("24시간 필터 전용 테스트 방송");
+  });
+
+  test("카테고리(식품)를 선택하면 다른 데이터로 전환된다", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByTestId("category-top-select").selectOption("50000006");
+
+    const rows = page.getByTestId("broadcast-table").locator("tbody tr");
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText("카테고리 필터 전용 테스트 방송");
+  });
+
+  test("날짜를 선택하면 기간 라디오가 모두 해제되고, 결과가 없으면 빈 상태를 보여준다", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await page.getByTestId("date-input").fill("2026-07-15");
+
+    for (const value of [0, 1, 2, 3, 4]) {
+      await expect(page.getByTestId(`period-${value}`)).not.toBeChecked();
+    }
+    await expect(page.getByTestId("broadcast-empty")).toBeVisible();
+    await expect(page.getByTestId("broadcast-empty")).toContainText("조건에 맞는 방송이 없습니다");
+  });
+
+  test("기간 라디오를 다시 선택하면 날짜가 초기화된다", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByTestId("date-input").fill("2026-07-15");
+    await expect(page.getByTestId("broadcast-empty")).toBeVisible();
+
+    await page.getByTestId("period-0").check();
+
+    await expect(page.getByTestId("date-input")).toHaveValue("");
+    await expect(page.getByTestId("broadcast-table").locator("tbody tr")).toHaveCount(10);
   });
 });
