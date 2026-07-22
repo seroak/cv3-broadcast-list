@@ -121,6 +121,7 @@ test.describe("방송 리스트 토글·필터", () => {
   });
 
   test("캘린더 팝업: 미래 날짜는 숨겨지고 이전 달 스필오버는 선택 가능하다", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-07-22T12:00:00+09:00"));
     await page.goto("/");
 
     await page.getByTestId("date-input").click();
@@ -132,5 +133,16 @@ test.describe("방송 리스트 토글·필터", () => {
 
     // 오늘 셀은 존재하고 선택 가능하다
     await expect(page.getByTestId("calendar-today-cell")).toBeVisible();
+
+    // 6월 뷰의 이전 달 스필오버(5월 31일)는 회색이지만 선택 가능하다
+    await page.getByRole("button", { name: "이전 달" }).click();
+    await expect(popup.locator(".calendar__title")).toHaveText("2026년 06월");
+    const previousMonthSpillover = popup.locator(".calendar__cell--other").first();
+    await expect(previousMonthSpillover).toHaveText("31");
+    await expect(previousMonthSpillover).toBeEnabled();
+    await previousMonthSpillover.click();
+
+    await expect(popup).toHaveCount(0);
+    await expect(page.getByTestId("date-input")).toContainText("2026.05.31");
   });
 });
