@@ -50,16 +50,16 @@ export function BroadcastTable({ broadcasts }: BroadcastTableProps) {
               <td className="broadcast-table__rank">{index + 1}</td>
               <td className="broadcast-table__title-cell">
                 <span className="broadcast-table__title">{broadcast.title}</span>
-                {broadcast.platformName && (
+                {(broadcast.platformName || broadcast.adChannels.length > 0) && (
                   <span className="broadcast-table__platform">
-                    {broadcast.platformName}
+                    {broadcast.platformName && <span>{broadcast.platformName}</span>}
                     {broadcast.adChannels.length > 0 && (
                       <span className="broadcast-table__ad-icons">
                         {broadcast.adChannels.map((channel) => (
                           <img
                             key={channel}
                             src={adChannelIconUrl(channel)}
-                            alt="brand_logo"
+                            alt={`${channel} 광고 채널`}
                             data-testid="ad-channel-icon"
                           />
                         ))}

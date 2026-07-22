@@ -7,6 +7,10 @@ import emptyFixture from "./fixtures/empty-response.json" with { type: "json" };
 
 const LB_PATH = "**/api/ranking/list";
 const HS_PATH = "**/api/ranking/list_hs";
+const lbUnknownPlatformWithAdFixture = {
+  ...lbPeriod1Fixture,
+  list: [{ ...lbPeriod1Fixture.list[0], platform_id: "unknown_platform", ad_channel: ["toss"] }],
+};
 
 test.describe("방송 리스트 토글·필터", () => {
   test.beforeEach(async ({ page }) => {
@@ -15,6 +19,7 @@ test.describe("방송 리스트 토글·필터", () => {
       if (body.date) return route.fulfill({ json: emptyFixture });
       if (body.cid === 50000006) return route.fulfill({ json: lbCategoryFixture });
       if (body.period === 1) return route.fulfill({ json: lbPeriod1Fixture });
+      if (body.period === 2) return route.fulfill({ json: lbUnknownPlatformWithAdFixture });
       return route.fulfill({ json: lbFixture });
     });
     await page.route(HS_PATH, async (route) => {
@@ -70,6 +75,20 @@ test.describe("방송 리스트 토글·필터", () => {
     await expect(rows.first()).toContainText("슈퍼적립 라이브 최대 34%");
   });
 
+  test("유형 토글은 일반 버튼의 pressed 상태를 노출한다", async ({ page }) => {
+    await page.goto("/");
+
+    const liveButton = page.getByRole("button", { name: "라방" });
+    const homeShoppingButton = page.getByRole("button", { name: "홈쇼핑" });
+    await expect(liveButton).toHaveAttribute("aria-pressed", "true");
+    await expect(homeShoppingButton).toHaveAttribute("aria-pressed", "false");
+
+    await homeShoppingButton.click();
+
+    await expect(liveButton).toHaveAttribute("aria-pressed", "false");
+    await expect(homeShoppingButton).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("기간을 24시간으로 바꾸면 다른 데이터로 전환된다", async ({ page }) => {
     await page.goto("/");
 
@@ -88,6 +107,24 @@ test.describe("방송 리스트 토글·필터", () => {
     const rows = page.getByTestId("broadcast-table").locator("tbody tr");
     await expect(rows).toHaveCount(1);
     await expect(rows.first()).toContainText("카테고리 필터 전용 테스트 방송");
+  });
+
+  test("카테고리 select는 각각의 접근 가능한 이름을 가진다", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByLabel("분류")).toBeVisible();
+    await expect(page.getByLabel("세부 카테고리")).toBeDisabled();
+  });
+
+  test("플랫폼 배지를 알 수 없어도 광고 채널 아이콘은 표시한다", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByTestId("period-2").check();
+
+    const row = page.getByTestId("broadcast-table").locator("tbody tr").first();
+    await expect(row.getByTestId("ad-channel-icon")).toHaveCount(1);
+    await expect(row.getByTestId("ad-channel-icon")).toHaveAttribute("src", /\/icons\/toss\.png$/);
+    await expect(row.getByTestId("ad-channel-icon")).toHaveAttribute("alt", "toss 광고 채널");
   });
 
   test("캘린더에서 날짜를 고르면 기간 라디오가 모두 해제되고, 결과가 없으면 빈 상태를 보여준다", async ({

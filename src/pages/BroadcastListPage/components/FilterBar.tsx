@@ -55,6 +55,7 @@ export function FilterBar({
           <select
             className="filter-bar__select"
             data-testid="category-top-select"
+            aria-label="분류"
             value={cidToValue(topCid)}
             onChange={(e) => onTopCidChange(valueToCid(e.target.value))}
           >
@@ -68,6 +69,7 @@ export function FilterBar({
           <select
             className="filter-bar__select"
             data-testid="category-leaf-select"
+            aria-label="세부 카테고리"
             value={cidToValue(leafCid)}
             onChange={(e) => onLeafCidChange(valueToCid(e.target.value))}
             disabled={topCid === null}
