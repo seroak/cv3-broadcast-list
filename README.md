@@ -20,6 +20,7 @@ pnpm dev
 ### 테스트
 ```bash
 pnpm test        # Vitest — 순수 변환 함수(정규화/날짜 포맷/분류 해석) 단위 테스트
+pnpm lint        # ESLint — TypeScript/React 정적 검사
 pnpm typecheck   # TypeScript 타입 검사
 
 # E2E는 최초 1회 브라우저 설치가 필요
