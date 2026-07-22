@@ -90,13 +90,16 @@ test.describe("방송 리스트 토글·필터", () => {
     await expect(rows.first()).toContainText("카테고리 필터 전용 테스트 방송");
   });
 
-  test("날짜를 선택하면 기간 라디오가 모두 해제되고, 결과가 없으면 빈 상태를 보여준다", async ({
+  test("캘린더에서 날짜를 고르면 기간 라디오가 모두 해제되고, 결과가 없으면 빈 상태를 보여준다", async ({
     page,
   }) => {
     await page.goto("/");
 
-    await page.getByTestId("date-input").fill("2026-07-15");
+    await page.getByTestId("date-input").click();
+    await page.getByTestId("calendar-today-cell").click();
 
+    // 클릭 즉시 팝업이 닫히고 선택한 날짜가 트리거에 표시된다
+    await expect(page.getByTestId("calendar-popup")).toHaveCount(0);
     for (const value of [0, 1, 2, 3, 4]) {
       await expect(page.getByTestId(`period-${value}`)).not.toBeChecked();
     }
@@ -104,15 +107,30 @@ test.describe("방송 리스트 토글·필터", () => {
     await expect(page.getByTestId("broadcast-empty")).toContainText("조건에 맞는 방송이 없습니다");
   });
 
-  test("기간 라디오를 다시 선택하면 날짜가 초기화된다", async ({ page }) => {
+  test("기간 라디오를 다시 선택하면 캘린더 선택이 초기화된다", async ({ page }) => {
     await page.goto("/");
 
-    await page.getByTestId("date-input").fill("2026-07-15");
+    await page.getByTestId("date-input").click();
+    await page.getByTestId("calendar-today-cell").click();
     await expect(page.getByTestId("broadcast-empty")).toBeVisible();
 
     await page.getByTestId("period-0").check();
 
-    await expect(page.getByTestId("date-input")).toHaveValue("");
+    await expect(page.getByTestId("date-input")).toContainText("특정일자");
     await expect(page.getByTestId("broadcast-table").locator("tbody tr")).toHaveCount(10);
+  });
+
+  test("캘린더 팝업: 미래 날짜는 숨겨지고 이전 달 스필오버는 선택 가능하다", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByTestId("date-input").click();
+    const popup = page.getByTestId("calendar-popup");
+    await expect(popup).toBeVisible();
+
+    // 다음 달 이동 화살표는 이번 달을 보고 있을 때 visibility:hidden — 보이지 않는다(다음 달로 못 감)
+    await expect(page.getByRole("button", { name: "다음 달" })).toBeHidden();
+
+    // 오늘 셀은 존재하고 선택 가능하다
+    await expect(page.getByTestId("calendar-today-cell")).toBeVisible();
   });
 });

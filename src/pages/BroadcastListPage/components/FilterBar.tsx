@@ -1,6 +1,7 @@
 import type { BroadcastType } from "../../../lib/ecomm/client";
 import { getLeafCategories, getTopCategories } from "../../../lib/ecomm/categories";
 import { TypeToggle } from "./TypeToggle";
+import { Calendar } from "./Calendar";
 
 interface FilterBarProps {
   type: BroadcastType;
@@ -106,13 +107,7 @@ export function FilterBar({
               </li>
             ))}
             <li>
-              <input
-                type="date"
-                className="filter-bar__date-input"
-                data-testid="date-input"
-                value={date ?? ""}
-                onChange={(e) => onDateChange(e.target.value || null)}
-              />
+              <Calendar value={date} onChange={onDateChange} />
             </li>
           </ul>
         </div>

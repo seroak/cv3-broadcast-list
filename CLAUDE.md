@@ -14,7 +14,7 @@
     (`date` 지정 시 자동으로 5가 됨)
   - `cid`: 카테고리 필터. `null`=전체. 최상위 cid 또는 리프 cid를 그대로 실어 보낸다
     (아래 "카테고리 필터" 절 참고)
-  - `date`: `"YYMMDD"`(6자리, 예: `"260715"`). `<input type="date">` 값("YYYY-MM-DD")에서
+  - `date`: `"YYMMDD"`(6자리, 예: `"260715"`). 캘린더가 내부적으로 다루는 "YYYY-MM-DD" 값에서
     `toApiDateParam`(`src/lib/ecomm/format.ts`)으로 변환.
 - 응답: `{ list: BroadcastItem[], mask: true, ...(labang_cnt|count 등 부가 필드) }` — `list`는
   10개보다 많을 수 있음, **화면엔 상위 10개만** 표시. 부가 최상위 필드는 Zod가 non-strict라
@@ -32,7 +32,25 @@
 결과가 요청마다 달라져(데이터 자체 변동 때문인지 필터 로직 때문인지) 신뢰성 있게 재현할 수
 없었다. **실사이트 프론트가 보내는 것과 동일한 파라미터를 그대로 전달하는 것으로 충분**하다고
 판단했다 — 서버가 뭘 하든 같은 요청 = 같은 동작. 카테고리 트리는 `CATEGORY_TREE`
-(`categories.ts`)를 그대로 재사용(`getTopCategories`/`getLeafCategories`).
+(`category-tree.ts`, 조회 함수는 `categories.ts`)를 그대로 재사용(`getTopCategories`/`getLeafCategories`).
+
+### 특정일자 캘린더 (`Calendar.tsx`) — 실사이트 커스텀 팝업 재현
+네이티브 `<input type="date">` 대신 실사이트와 동일한 커스텀 캘린더 팝업으로 구현한다(사용자
+요청으로 재현 범위를 넓힘). 실측한 규칙:
+- **숨김/선택불가 규칙은 "오늘보다 미래인가" 하나로 통일된다** — 이번 달의 아직 안 온 날짜도,
+  다음 달로 넘어가는 스필오버 날짜도 전부 "미래"이기 때문에 별도 케이스 분기가 필요 없다
+  (`buildCalendarGrid`, `calendarGrid.ts`가 순수함수로 그리드+플래그를 계산, TDD).
+- 이전 달로 넘어간 스필오버 날짜(예: 7월 달력의 6월 28~30일)는 회색(`#E0E0E0`)으로 표시되지만
+  **선택 가능**하다 — "미래"가 아니라 "과거"이기 때문.
+- 다음 달 이동 화살표는 현재 보고 있는 달이 오늘이 속한 달 이상이면 `visibility: hidden`
+  으로 감춘다(다음 달로 진입 자체가 불가능).
+- 날짜를 클릭하면 **즉시 선택되고 팝업이 닫힌다** — 별도의 "확인" 버튼 없음(데스크톱 기준).
+- "오늘" 버튼은 오늘이 속한 달로 뷰를 이동함과 동시에 오늘 날짜를 즉시 선택+적용한다.
+- 트리거 표시 형식은 "YYYY.MM.DD"(`formatCalendarDisplayValue`), 팝업 내부 상태는
+  `<input type=date>`와 동일한 "YYYY-MM-DD" 계약을 유지해 `BroadcastListPage`의 날짜 상태
+  로직은 그대로 재사용한다(교체된 건 입력 UI뿐).
+- 아이콘(달력 트리거 아이콘, 좌우 화살표)도 ad_channel과 같은 원칙으로 실사이트 정적 자산을
+  핫링크한다(`/__modules/Input/calendar_gray.svg`, `/__modules/Input/arrow_down_gray.svg`).
 
 ### CORS (실험으로 검증됨)
 서버는 요청 `Origin`을 그대로 반사(reflect)해서 허용하는 개방형 정책이다(`ranking/list`,

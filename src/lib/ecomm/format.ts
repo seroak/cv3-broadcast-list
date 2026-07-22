@@ -40,3 +40,16 @@ export function toApiDateParam(inputValue: string): string {
   const [year, month, day] = inputValue.split("-");
   return `${year.slice(2)}${month}${day}`;
 }
+
+/** "YYYY-MM-DD" → 실사이트 특정일자 표시 형식 "YYYY.MM.DD". */
+export function formatCalendarDisplayValue(inputValue: string): string {
+  return inputValue.replaceAll("-", ".");
+}
+
+/** Date → "YYYY-MM-DD" (캘린더에서 날짜를 고른 뒤 상위 상태에 전달할 값). */
+export function toIsoDateString(date: Date): string {
+  const yyyy = date.getFullYear();
+  const mm = pad2(date.getMonth() + 1);
+  const dd = pad2(date.getDate());
+  return `${yyyy}-${mm}-${dd}`;
+}

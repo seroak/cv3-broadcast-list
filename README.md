@@ -60,9 +60,9 @@ pnpm preview
 
 랭킹 섹션(필터 바 + 테이블)의 레이아웃과 색상은 실사이트에서 개발자 도구로 실측한
 값(Noto Sans KR, 브랜드 옐로 등)을 기반으로 재현했다. 유형(라방/홈쇼핑)·기간(실시간~1개월)·
-특정일자·카테고리(분류/세부 카테고리) 필터 모두 실제로 동작한다. 특정일자는 실사이트의
-커스텀 캘린더 팝업 대신 네이티브 `<input type="date">`로 구현했다(디자인 미평가 항목이라
-간결함 우선).
+특정일자·카테고리(분류/세부 카테고리) 필터 모두 실제로 동작한다. 특정일자는 실사이트와 동일한
+커스텀 캘린더 팝업으로 구현했다 — 오늘보다 미래인 날짜는 숨김 처리, 이전 달 스필오버는 회색으로
+선택 가능, 날짜 클릭 즉시 적용(별도 확인 버튼 없음).
 
 ## 폴더 구조
 
@@ -75,15 +75,18 @@ src/
     components/
       FilterBar.tsx    # 유형/카테고리/기간/특정일자 필터 바 (전부 동작)
       TypeToggle.tsx   # 라방/홈쇼핑 pill 토글
+      Calendar.tsx     # 특정일자 커스텀 캘린더 팝업 (실사이트 재현)
       BroadcastTable.tsx  # 빈 결과 시 "조건에 맞는 방송이 없습니다" 표시
   queries/queryKeys.ts           # 쿼리 키 중앙 관리
   lib/ecomm/
     schema.ts        # lb/hs 원본 응답 Zod 스키마
     client.ts         # fetch + 스키마 검증 + 상위 10개 정규화
     normalize.ts       # lb/hs → 공통 Broadcast 타입 변환
-    format.ts          # 방송시간 포맷 ("26.07.21 (화) 17:58")
-    categories.ts       # 분류(cid→이름) 트리 스냅샷 및 해석
+    format.ts          # 방송시간/날짜 포맷 함수 모음
+    categories.ts       # 분류 트리 조회 함수 (데이터는 category-tree.ts)
+    category-tree.ts     # 분류(cid→이름) 트리 스냅샷 데이터
+    calendarGrid.ts       # 캘린더 6x7 그리드 생성(순수함수)
     platforms.ts        # lb platform_id → 배지명 매핑 (실측 17개)
-tests/           # Vitest 단위 테스트 (format/categories/normalize/client)
+tests/           # Vitest 단위 테스트 (format/categories/normalize/client/calendarGrid)
 e2e/             # Playwright E2E (토글·기간·카테고리·날짜 필터, 픽스처로 API 모킹)
 ```

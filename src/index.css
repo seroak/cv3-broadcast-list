@@ -108,7 +108,15 @@ button {
   cursor: pointer;
 }
 
-.filter-bar__date-input {
+/* 특정일자 캘린더 (실사이트 실측: 프레임 320px, 셀 26x26, 오늘 배경 #FFEEBF radius 13px) */
+.calendar {
+  position: relative;
+}
+
+.calendar__trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: inherit;
   font-size: 14px;
   padding: 7px 12px;
@@ -116,6 +124,128 @@ button {
   border-radius: 6px;
   background: #fff;
   color: var(--text-primary);
+  cursor: pointer;
+}
+
+.calendar__trigger img {
+  width: 16px;
+  height: 16px;
+}
+
+.calendar__placeholder {
+  color: var(--text-muted);
+}
+
+.calendar__popup {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  z-index: 10;
+  width: 320px;
+  padding: 20px 15px 15px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.calendar__arrow {
+  display: flex;
+  border: none;
+  background: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.calendar__arrow img {
+  width: 12px;
+  height: 12px;
+}
+
+.calendar__arrow:disabled {
+  cursor: default;
+}
+
+.calendar__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.calendar__today-btn {
+  position: absolute;
+  right: 0;
+  font-size: 14px;
+  color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.calendar__dow {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar__dow li {
+  width: 26px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.calendar__sun {
+  color: #fd563f;
+}
+
+.calendar__sat {
+  color: #2172df;
+}
+
+.calendar__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.calendar__cell {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #212121;
+  background: none;
+  border: none;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.calendar__cell--other {
+  color: #e0e0e0;
+}
+
+.calendar__cell--today {
+  background: #ffeebf;
+  color: #333;
+  font-weight: 500;
+}
+
+.calendar__cell--hidden {
+  visibility: hidden;
+  cursor: default;
 }
 
 /* 유형 pill 토글 */
