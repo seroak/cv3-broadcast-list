@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** POST /api/assignment/list { type: "lb" } 응답의 개별 항목 */
+/** POST /api/ranking/list 응답의 개별 항목 */
 export const lbItemSchema = z.object({
   objectID: z.string(),
   platform_id: z.string(),
@@ -11,12 +11,12 @@ export const lbItemSchema = z.object({
   sales_amt: z.number().nullable(),
   title: z.string(),
   cid: z.number(),
-  /** 광고 제휴 채널(토스·캐시워크·OK캐쉬백 등). 없는 항목이 대부분이라 optional. */
-  ad_channel: z.array(z.string()).optional(),
+  /** 광고 제휴 채널. 호출 환경에 따라 없거나 null로 올 수 있다. */
+  ad_channel: z.array(z.string()).nullish(),
 });
 export type LbItem = z.infer<typeof lbItemSchema>;
 
-/** POST /api/assignment/list { type: "hs" } 응답의 개별 항목 */
+/** POST /api/ranking/list_hs 응답의 개별 항목 */
 export const hsItemSchema = z.object({
   hsshow_id: z.string(),
   platform_id: z.string(),
@@ -31,8 +31,8 @@ export const hsItemSchema = z.object({
   sales_amt: z.number().nullable(),
   cat: z.object({ cid: z.number(), cat_name: z.string() }),
   visit_cnt: z.number().nullable(),
-  /** 광고 제휴 채널. hs는 드물게만 가짐. */
-  ad_channel: z.array(z.string()).optional(),
+  /** 광고 제휴 채널. hs는 드물며 호출 환경에 따라 없거나 null로 올 수 있다. */
+  ad_channel: z.array(z.string()).nullish(),
 });
 export type HsItem = z.infer<typeof hsItemSchema>;
 

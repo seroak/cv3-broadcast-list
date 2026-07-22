@@ -15,6 +15,24 @@ function makeLbItem(i: number) {
   };
 }
 
+function makeHsItem(i: number) {
+  return {
+    hsshow_id: `hs-id-${i}`,
+    platform_id: "hs_hmall",
+    platform_name: "현대홈쇼핑",
+    hsshow_title: `hs-title-${i}`,
+    hsshow_datetime_start: "202607211830",
+    hsshow_datetime_end: "202607211930",
+    hsshow_url_live: null,
+    item_cnt: i,
+    cid: 50000145,
+    sales_cnt: null,
+    sales_amt: null,
+    cat: { cid: 50000006, cat_name: "식품" },
+    visit_cnt: null,
+  };
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -100,5 +118,33 @@ describe("fetchBroadcastList", () => {
     );
 
     await expect(fetchBroadcastList("https://example.com", "lb")).rejects.toThrow();
+  });
+
+  test("lb 응답의 ad_channel이 null이면 광고 채널이 없는 것으로 정규화한다", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({ list: [{ ...makeLbItem(0), ad_channel: null }], mask: true }),
+      })),
+    );
+
+    const result = await fetchBroadcastList("https://example.com", "lb");
+
+    expect(result[0].adChannels).toEqual([]);
+  });
+
+  test("hs 응답의 ad_channel이 null이면 광고 채널이 없는 것으로 정규화한다", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({ list: [{ ...makeHsItem(0), ad_channel: null }], mask: true }),
+      })),
+    );
+
+    const result = await fetchBroadcastList("https://example.com", "hs");
+
+    expect(result[0].adChannels).toEqual([]);
   });
 });
