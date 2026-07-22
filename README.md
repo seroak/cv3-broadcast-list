@@ -5,7 +5,7 @@ CV3 기술과제 — 라이브방송/홈쇼핑 유형 토글로 방송 랭킹 �
 ## 실행 방법
 
 ### 요구사항
-- Node.js 20 이상
+- Node.js `^20.19.0` 또는 `>=22.12.0` (Vite 8 요구사항)
 - pnpm
 
 ### 설치 및 실행
@@ -81,12 +81,14 @@ src/
   lib/ecomm/
     schema.ts        # lb/hs 원본 응답 Zod 스키마
     client.ts         # fetch + 스키마 검증 + 상위 10개 정규화
+    assets.ts         # 실사이트 정적 자산 URL 조립
+    filters.ts        # 필터 UI 상태 → API 요청값 변환
     normalize.ts       # lb/hs → 공통 Broadcast 타입 변환
     format.ts          # 방송시간/날짜 포맷 함수 모음
     categories.ts       # 분류 트리 조회 함수 (데이터는 category-tree.ts)
     category-tree.ts     # 분류(cid→이름) 트리 스냅샷 데이터
     calendarGrid.ts       # 캘린더 6x7 그리드 생성(순수함수)
     platforms.ts        # lb platform_id → 배지명 매핑 (실측 17개)
-tests/           # Vitest 단위 테스트 (format/categories/normalize/client/calendarGrid)
+tests/           # Vitest 단위 테스트 (format/categories/normalize/client/filters/calendarGrid)
 e2e/             # Playwright E2E (토글·기간·카테고리·날짜 필터, 픽스처로 API 모킹)
 ```
