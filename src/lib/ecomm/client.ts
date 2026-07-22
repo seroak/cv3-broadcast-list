@@ -32,6 +32,10 @@ export async function fetchBroadcastList(
     body: JSON.stringify(filters),
   });
 
+  if (!res.ok) {
+    throw new Error(`랭킹 API 요청 실패: ${res.status} ${res.statusText}`);
+  }
+
   const json: unknown = await res.json();
 
   if (type === "lb") {

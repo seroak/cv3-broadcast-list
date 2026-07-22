@@ -20,6 +20,7 @@ export function buildCalendarGrid(viewYear: number, viewMonth: number, today: Da
   const firstOfMonth = new Date(viewYear, viewMonth - 1, 1);
   const startOffset = firstOfMonth.getDay(); // 0=일요일
   const gridStart = new Date(viewYear, viewMonth - 1, 1 - startOffset);
+  const todayStartTime = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
 
   const cells: CalendarCell[] = [];
   for (let i = 0; i < 42; i++) {
@@ -29,7 +30,7 @@ export function buildCalendarGrid(viewYear: number, viewMonth: number, today: Da
       day: date.getDate(),
       inCurrentMonth: date.getMonth() === viewMonth - 1 && date.getFullYear() === viewYear,
       isToday: isSameDay(date, today),
-      isFuture: date.getTime() > new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime(),
+      isFuture: date.getTime() > todayStartTime,
     });
   }
 

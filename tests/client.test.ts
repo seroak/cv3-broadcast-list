@@ -120,6 +120,24 @@ describe("fetchBroadcastList", () => {
     await expect(fetchBroadcastList("https://example.com", "lb")).rejects.toThrow();
   });
 
+  test("HTTP 오류 응답은 본문을 파싱하지 않고 상태 코드와 함께 거부한다", async () => {
+    const jsonMock = vi.fn(async () => ({ list: [makeLbItem(0)], mask: true }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 503,
+        statusText: "Service Unavailable",
+        json: jsonMock,
+      })),
+    );
+
+    await expect(fetchBroadcastList("https://example.com", "lb")).rejects.toThrow(
+      "랭킹 API 요청 실패: 503 Service Unavailable",
+    );
+    expect(jsonMock).not.toHaveBeenCalled();
+  });
+
   test("lb 응답의 ad_channel이 null이면 광고 채널이 없는 것으로 정규화한다", async () => {
     vi.stubGlobal(
       "fetch",
