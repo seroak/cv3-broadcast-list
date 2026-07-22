@@ -1,23 +1,19 @@
 import { useState } from "react";
 import type { BroadcastType } from "../../lib/ecomm/client";
-import { toApiDateParam } from "../../lib/ecomm/format";
+import { PERIOD, toBroadcastFilters } from "../../lib/ecomm/filters";
 import { useBroadcastListQuery } from "./hooks/useBroadcastListQuery";
 import { FilterBar } from "./components/FilterBar";
 import { BroadcastTable } from "./components/BroadcastTable";
 
 export function BroadcastListPage() {
   const [type, setType] = useState<BroadcastType>("lb");
-  const [period, setPeriod] = useState(0);
+  const [period, setPeriod] = useState<number>(PERIOD.REALTIME);
   const [date, setDate] = useState<string | null>(null); // <input type=date> 값("YYYY-MM-DD") | null
   const [topCid, setTopCid] = useState<number | null>(null);
   const [leafCid, setLeafCid] = useState<number | null>(null);
 
-  // 날짜를 고르면 period=5(특정일자)로 취급하고 기간 라디오 선택은 해제된다(상호 배타).
-  const filters = {
-    period: date === null ? period : 5,
-    cid: leafCid ?? topCid ?? null,
-    date: date === null ? null : toApiDateParam(date),
-  };
+  // 날짜를 고르면 period=SPECIFIC_DATE로 취급하고 기간 라디오 선택은 해제된다(상호 배타).
+  const filters = toBroadcastFilters({ period, date, topCid, leafCid });
 
   const { broadcasts, isLoading, error } = useBroadcastListQuery(type, filters);
 

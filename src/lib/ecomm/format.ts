@@ -1,4 +1,5 @@
-const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"] as const;
+/** 일~토 한글 요일 라벨. Calendar 컴포넌트의 요일 헤더에서도 재사용한다. */
+export const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"] as const;
 
 /**
  * lb는 YYMMDDHHmm(10자리), hs는 YYYYMMDDHHmm(12자리)로 방송 시작 시각을 준다.

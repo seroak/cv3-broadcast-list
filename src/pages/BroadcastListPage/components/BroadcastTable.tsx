@@ -1,14 +1,13 @@
 import type { Broadcast } from "../../../lib/ecomm/normalize";
+import { assetUrl } from "../../../lib/ecomm/assets";
 
 interface BroadcastTableProps {
   broadcasts: Broadcast[];
 }
 
-const BASE_URL = import.meta.env.VITE_ECOMM_BASE_URL;
-
 /** ad_channel 값이 그대로 아이콘 파일명이다(실사이트와 동일한 정적 자산을 핫링크). */
 function adChannelIconUrl(channel: string): string {
-  return `${BASE_URL}/__modules/Table/icons/${channel}.png`;
+  return assetUrl(`/__modules/Table/icons/${channel}.png`);
 }
 
 function renderMetric(value: number | null): string {

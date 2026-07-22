@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { buildCalendarGrid } from "../../../lib/ecomm/calendarGrid";
-import { formatCalendarDisplayValue, toIsoDateString } from "../../../lib/ecomm/format";
+import { formatCalendarDisplayValue, toIsoDateString, WEEKDAYS_KO } from "../../../lib/ecomm/format";
+import { assetUrl } from "../../../lib/ecomm/assets";
 
 interface CalendarProps {
   /** "YYYY-MM-DD" | null */
   value: string | null;
   onChange: (value: string | null) => void;
 }
-
-const BASE_URL = import.meta.env.VITE_ECOMM_BASE_URL;
-const DOW_LABELS = ["일", "월", "화", "수", "목", "금", "토"];
 
 /**
  * 실사이트 특정일자 캘린더 재현. 실측 규칙(자세한 내용은 CLAUDE.md):
@@ -65,7 +63,7 @@ export function Calendar({ value, onChange }: CalendarProps) {
         <span className={value ? undefined : "calendar__placeholder"}>
           {value ? formatCalendarDisplayValue(value) : "특정일자"}
         </span>
-        <img src={`${BASE_URL}/__modules/Input/calendar_gray.svg`} alt="" />
+        <img src={assetUrl("/__modules/Input/calendar_gray.svg")} alt="" />
       </button>
 
       {isOpen && (
@@ -73,7 +71,7 @@ export function Calendar({ value, onChange }: CalendarProps) {
           <div className="calendar__head">
             <button type="button" className="calendar__arrow" aria-label="이전 달" onClick={goPrevMonth}>
               <img
-                src={`${BASE_URL}/__modules/Input/arrow_down_gray.svg`}
+                src={assetUrl("/__modules/Input/arrow_down_gray.svg")}
                 alt=""
                 style={{ transform: "rotate(90deg)" }}
               />
@@ -90,7 +88,7 @@ export function Calendar({ value, onChange }: CalendarProps) {
               style={isViewingCurrentOrFutureMonth ? { visibility: "hidden" } : undefined}
             >
               <img
-                src={`${BASE_URL}/__modules/Input/arrow_down_gray.svg`}
+                src={assetUrl("/__modules/Input/arrow_down_gray.svg")}
                 alt=""
                 style={{ transform: "rotate(-90deg)" }}
               />
@@ -101,7 +99,7 @@ export function Calendar({ value, onChange }: CalendarProps) {
           </div>
 
           <ul className="calendar__dow">
-            {DOW_LABELS.map((label, i) => (
+            {WEEKDAYS_KO.map((label, i) => (
               <li key={label} className={i === 0 ? "calendar__sun" : i === 6 ? "calendar__sat" : undefined}>
                 {label}
               </li>

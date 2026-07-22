@@ -1,5 +1,6 @@
 import type { BroadcastType } from "../../../lib/ecomm/client";
 import { getLeafCategories, getTopCategories } from "../../../lib/ecomm/categories";
+import { PERIOD_OPTIONS } from "../../../lib/ecomm/filters";
 import { TypeToggle } from "./TypeToggle";
 import { Calendar } from "./Calendar";
 
@@ -15,14 +16,6 @@ interface FilterBarProps {
   leafCid: number | null;
   onLeafCidChange: (cid: number | null) => void;
 }
-
-const PERIOD_OPTIONS = [
-  { value: 0, label: "실시간" },
-  { value: 1, label: "24시간" },
-  { value: 2, label: "72시간" },
-  { value: 3, label: "1주일" },
-  { value: 4, label: "1개월" },
-] as const;
 
 /** <select>는 문자열 value만 다루므로, cid(number|null)를 문자열로 왕복 변환한다. */
 const NONE_VALUE = "";
